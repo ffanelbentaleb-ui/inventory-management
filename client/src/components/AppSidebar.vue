@@ -16,7 +16,7 @@
         class="nav-item"
         :class="{ active: isActive(item) }"
         :aria-current="isActive(item) ? 'page' : undefined"
-        :aria-label="collapsed ? item.label : undefined"
+        :aria-label="itemLabel(item)"
         :title="collapsed ? item.label : undefined"
       >
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -24,6 +24,7 @@
           <path v-for="(d, i) in icons[item.icon]" :key="i" :d="d" />
         </svg>
         <span v-if="!collapsed" class="nav-label">{{ item.label }}</span>
+        <span v-if="item.badge > 0" class="nav-badge" aria-hidden="true">{{ item.badge }}</span>
       </router-link>
     </nav>
 
@@ -65,17 +66,26 @@ const stored = localStorage.getItem(STORAGE_KEY)
 const narrow = window.matchMedia('(max-width: 1023px)')
 const collapsed = ref(stored !== null ? stored === 'true' : narrow.matches)
 
+// Crossing the breakpoint resets to that viewport's default (icon rail when narrow)
 const onViewportChange = (e) => {
-  if (localStorage.getItem(STORAGE_KEY) === null) collapsed.value = e.matches
+  localStorage.removeItem(STORAGE_KEY)
+  collapsed.value = e.matches
 }
 onMounted(() => narrow.addEventListener('change', onViewportChange))
 onBeforeUnmount(() => narrow.removeEventListener('change', onViewportChange))
 
+// Persist only an explicit override of the viewport default
 const toggle = () => {
   collapsed.value = !collapsed.value
-  localStorage.setItem(STORAGE_KEY, String(collapsed.value))
+  if (collapsed.value === narrow.matches) localStorage.removeItem(STORAGE_KEY)
+  else localStorage.setItem(STORAGE_KEY, String(collapsed.value))
 }
 watch(collapsed, (v) => emit('update:collapsed', v), { immediate: true })
+
+const itemLabel = (item) => {
+  if (item.badge > 0) return `${item.label}, ${item.badgeLabel || item.badge}`
+  return collapsed.value ? item.label : undefined
+}
 
 const isActive = (item) =>
   item.to === '/' ? route.path === '/' : route.path === item.to || route.path.startsWith(item.to + '/')
@@ -171,6 +181,31 @@ const icons = {
 .nav-item.active { background: var(--color-primary-subtle); color: var(--color-primary); }
 .nav-item:focus-visible,
 .collapse-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.nav-item { position: relative; }
+.nav-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.nav-badge {
+  flex: none;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-danger);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1;
+}
+.collapsed .nav-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+}
 .nav-icon { flex: none; width: 20px; height: 20px; }
 .collapsed .nav-item { justify-content: center; padding: 0; }
 .collapsed .sidebar-brand { justify-content: center; padding: 0; }

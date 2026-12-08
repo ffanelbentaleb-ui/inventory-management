@@ -4,6 +4,8 @@
       <h2>{{ t('dashboard.title') }}</h2>
     </div>
 
+    <StockAlertsBanner />
+
     <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
@@ -302,12 +304,14 @@ import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
 import { formatCurrency } from '../utils/currency'
+import StockAlertsBanner from '../components/StockAlertsBanner.vue'
 import ProductDetailModal from '../components/ProductDetailModal.vue'
 import BacklogDetailModal from '../components/BacklogDetailModal.vue'
 
 export default {
   name: 'Dashboard',
   components: {
+    StockAlertsBanner,
     ProductDetailModal,
     BacklogDetailModal,
   },

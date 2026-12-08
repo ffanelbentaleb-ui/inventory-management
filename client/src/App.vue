@@ -38,7 +38,8 @@
 </template>
 
 <script>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { api } from './api'
 import { useAuth } from './composables/useAuth'
 import { useI18n } from './composables/useI18n'
@@ -62,18 +63,20 @@ export default {
   setup() {
     const { currentUser } = useAuth()
     const { t } = useI18n()
+    const route = useRoute()
+    const alertTotal = ref(0)
     const showProfileDetails = ref(false)
     const showTasks = ref(false)
     const apiTasks = ref([])
 
     const navItems = computed(() => [
       { to: '/', label: t('nav.overview'), icon: 'grid' },
-      { to: '/inventory', label: t('nav.inventory'), icon: 'box' },
+      { to: '/inventory', label: t('nav.inventory'), icon: 'box', badge: alertTotal.value, badgeLabel: t('stockAlerts.navBadge', { count: alertTotal.value }) },
       { to: '/orders', label: t('nav.orders'), icon: 'receipt' },
       { to: '/spending', label: t('nav.finance'), icon: 'wallet' },
       { to: '/demand', label: t('nav.demandForecast'), icon: 'trend' },
       { to: '/restocking', label: t('nav.restocking'), icon: 'restock' },
-      { to: '/reports', label: 'Reports', icon: 'chart' }
+      { to: '/reports', label: t('nav.reports'), icon: 'chart' }
     ])
 
     // Merge mock tasks from currentUser with API tasks
@@ -141,7 +144,20 @@ export default {
       }
     }
 
-    onMounted(loadTasks)
+    const loadAlertTotal = async () => {
+      try {
+        const data = await api.getStockAlerts()
+        alertTotal.value = data?.total || 0
+      } catch (err) {
+        alertTotal.value = 0
+      }
+    }
+
+    onMounted(() => {
+      loadTasks()
+      loadAlertTotal()
+    })
+    watch(() => route.path, loadAlertTotal)
 
     return {
       t,
