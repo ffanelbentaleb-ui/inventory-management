@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -112,6 +113,17 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submittedOrders: 'Submitted Orders',
+    noSubmittedOrders: 'No restocking orders have been submitted yet',
+    submittedTable: {
+      orderNumber: 'Order Number',
+      items: 'Items',
+      total: 'Total',
+      submitted: 'Submitted',
+      leadTime: 'Lead Time',
+      expectedDelivery: 'Expected Delivery',
+      status: 'Status'
+    },
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -206,7 +218,47 @@ export default {
     backordered: 'Backordered',
     inStock: 'In Stock',
     lowStock: 'Low Stock',
-    adequate: 'Adequate'
+    adequate: 'Adequate',
+    submitted: 'Submitted'
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Plan a restocking order within your budget, prioritized by demand trend and shortfall',
+    budget: 'Budget',
+    budgetHint: 'Maximum to spend on this order',
+    budgetSlider: 'Budget slider',
+    budgetInput: 'Budget amount',
+    selectedTotal: 'Selected Total',
+    remaining: 'Remaining',
+    itemsSelected: 'Items Selected',
+    fullCoverage: 'Full coverage cost',
+    table: {
+      select: 'Select',
+      sku: 'SKU',
+      item: 'Item',
+      category: 'Category',
+      trend: 'Trend',
+      onHand: 'On Hand',
+      forecast: 'Forecast',
+      shortfall: 'Shortfall',
+      unitCost: 'Unit Cost',
+      quantity: 'Qty',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time'
+    },
+    recommendations: 'Recommended Items',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    success: 'Order {orderNumber} submitted. Expected delivery: {date}.',
+    viewOrders: 'View submitted orders',
+    error: 'Failed to load restocking recommendations',
+    submitError: 'Failed to place order',
+    empty: 'No items need restocking within this budget',
+    overBudget: 'Selected total exceeds the budget. Reduce quantities or deselect items.',
+    invalidQuantity: 'Quantities must be whole numbers of at least 1.',
+    leadTimeDays: '{days} days'
   },
 
   // Trends
