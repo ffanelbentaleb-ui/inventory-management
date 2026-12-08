@@ -7,6 +7,7 @@ export default {
     finance: '財務',
     demandForecast: '需要予測',
     restocking: '補充発注',
+    reports: 'レポート',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -261,6 +262,57 @@ export default {
     leadTimeDays: '{days}日'
   },
 
+  // レポート
+  reports: {
+    title: 'パフォーマンスレポート',
+    description: '四半期ごとの業績指標と月次トレンドを確認します',
+    loading: 'レポートを読み込み中...',
+    loadError: 'レポートの読み込みに失敗しました',
+    quarterlyPerformance: '四半期業績',
+    quarter: '四半期',
+    totalOrders: '総注文数',
+    totalRevenue: '総売上',
+    avgOrderValue: '平均注文額',
+    fulfillmentRate: '出荷達成率',
+    monthlyRevenueTrend: '月次売上推移',
+    monthOverMonth: '前月比分析',
+    month: '月',
+    orders: '注文数',
+    revenue: '売上',
+    change: '増減額',
+    growthRate: '成長率',
+    totalRevenueYtd: '総売上（年初来）',
+    avgMonthlyRevenue: '月平均売上',
+    totalOrdersYtd: '総注文数（年初来）',
+    bestQuarter: '最高業績の四半期',
+    notAvailable: '該当なし',
+    noData: '選択した条件のレポートデータはありません'
+  },
+
+  // バックログ
+  backlog: {
+    title: 'バックログ管理',
+    description: '在庫不足の追跡と解消',
+    loading: 'バックログを読み込み中...',
+    loadError: 'バックログの読み込みに失敗しました',
+    highPriority: '優先度：高',
+    mediumPriority: '優先度：中',
+    lowPriority: '優先度：低',
+    totalItems: 'バックログ総件数',
+    itemsTitle: 'バックログ一覧',
+    empty: 'バックログはありません - すべての注文を出荷できます',
+    orderId: '注文ID',
+    sku: 'SKU',
+    itemName: '商品名',
+    quantityNeeded: '必要数量',
+    quantityAvailable: '利用可能数量',
+    shortage: '不足数',
+    daysDelayed: '遅延日数',
+    priority: '優先度',
+    unitsShort: '{count}個不足',
+    days: '{count}日'
+  },
+
   // Trends
   trends: {
     increasing: '増加',
@@ -364,6 +416,21 @@ export default {
   },
 
   // Common
+  // 在庫アラート
+  stockAlerts: {
+    title: '{count}件の商品に補充が必要です',
+    titleOne: '1件の商品に補充が必要です',
+    critical: '緊急 {count}件',
+    low: '低在庫 {count}件',
+    show: '商品を表示',
+    hide: '商品を非表示',
+    onHand: '現在庫',
+    reorderPoint: '発注点',
+    restock: '補充する',
+    viewAll: '{total}件中{shown}件を表示',
+    navBadge: '低在庫の商品が{count}件'
+  },
+
   common: {
     loading: '読み込み中...',
     error: 'エラー',

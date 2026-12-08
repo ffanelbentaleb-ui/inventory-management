@@ -5,6 +5,8 @@
       <p>{{ t('inventory.description') }}</p>
     </div>
 
+    <StockAlertsBanner />
+
     <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
@@ -88,11 +90,13 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
+import StockAlertsBanner from '../components/StockAlertsBanner.vue'
 import InventoryDetailModal from '../components/InventoryDetailModal.vue'
 
 export default {
   name: 'Inventory',
   components: {
+    StockAlertsBanner,
     InventoryDetailModal
   },
   setup() {
